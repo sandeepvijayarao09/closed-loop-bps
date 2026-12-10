@@ -16,3 +16,4 @@ $PY scripts/09_refit_controls.py      # ReFIT label masking / oracle labels / bo
 $PY scripts/10_sim_trained.py         # confound control: decoders trained on simulated spikes
 $PY scripts/11_mc_rtt.py              # replication on MC_RTT (50 MB download)
 $PY scripts/06_figures.py             # figures + results table from results/*.json
+$PY scripts/12_rank_correlation.py    # Spearman / Kendall: offline R² vs closed-loop BPS (results only)

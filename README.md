@@ -79,6 +79,13 @@ KF-lag (3.07) > KF (2.46) > Wiener (1.65) > GRUs (0.47–0.79). Paired differenc
 
 The largest GRU has the best R² and among the worst BPS.
 
+Across decoders the rank correlation is **negative** (`12_rank_correlation.py` → `results/rank_correlation.md`;
+two-sided permutation p-values). For the 11 lag-5 decoders in the figure below, Spearman ρ = −0.82 (p = 0.003) and
+Kendall τ-b = −0.64 (p = 0.006); with the lag-0 rows (13 decoders) ρ = −0.73 (p = 0.007); for KF, KF-lag, Wiener and
+the five GRUs ρ = −0.83 (p = 0.015, exact). On MC_RTT (5 decoders) ρ = −0.70 (p = 0.23, exact; n is too small to
+conclude). R² on simulated spikes does not rank BPS either (ρ = +0.05, p = 0.91, 9 decoders). The GRUs are five
+widths of one model, so treat these p-values as describing this decoder set.
+
 ![R² vs BPS](figures/r2_vs_bps.png)
 
 The KF baseline was underfit in an earlier version (R² 0.216). A velocity-only KF can't express that M1 units encode
@@ -378,7 +385,7 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requi
 ./run_all.sh
 ```
 
-`run_all.sh` runs scripts `01`–`11` (about 60 minutes on an M-series MacBook, CPU only). It downloads MC_Maze
+`run_all.sh` runs scripts `01`–`12` (about 60 minutes on an M-series MacBook, CPU only). It downloads MC_Maze
 (691 MB) and MC_RTT (50 MB), both sha256-checked. `requirements.lock` pins exact versions; `requirements.txt` lists
 the loose ones. `artifacts/` (the trained decoders and encoders) is not in the repo. It will be attached to
 the v1.0.0 GitHub Release as `closed-loop-bps-artifacts-v1.0.0.tar.gz`, built by `scripts/make_release_asset.sh v1.0.0`.
@@ -393,9 +400,9 @@ retraining. Until then, `./run_all.sh` regenerates `artifacts/`.
 make -C rt && rt/build/bench rt/models/kf.bin rt/models/kf_ref.bin --steps 100000 --paced-seconds 60 --rt
 ```
 
-The 25 tests run on synthetic data, so CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml), pinned to the
+The 31 tests run on synthetic data or committed results, so CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml), pinned to the
 lockfile) needs no download. They cover:
-- metrics: the bitrate formula;
+- metrics: the bitrate formula; rank correlations (vs scipy, exact permutation p-values);
 - decoders: KF steady state vs time-varying, KF-lag, streaming vs batch, causality, numpy GRU vs torch;
 - simulator: GLM recovery, sampler mean rate, drift scale, Webgrid sanity, reproducibility, ReFIT labels and switch
   mask;
@@ -415,4 +422,5 @@ lockfile) needs no download. They cover:
 | `cbps/refit.py` | ReFIT relabelling (masked / oracle), ReFIT-KF and ReFIT-GRU |
 | `cbps/experiment.py` | Parallel sessions, gain tuning, paired bootstrap summaries |
 | `cbps/export.py`, `rt/` | Binary weight format, C++ decoders, latency benchmark |
-| `scripts/01…11` | Pipeline steps, each writing `results/*.json`. Figures: `06` (headline, R² vs BPS, probe, drift), `08` (`trajectories.png`, `dwell_feasibility.png`) |
+| `cbps/rankcorr.py` | Spearman / Kendall rank correlation with exact or Monte Carlo permutation p-values and bootstrap CIs |
+| `scripts/01…12` | Pipeline steps, each writing `results/*.json` (`12` reads committed results only). Figures: `06` (headline, R² vs BPS, probe, drift), `08` (`trajectories.png`, `dwell_feasibility.png`) |
