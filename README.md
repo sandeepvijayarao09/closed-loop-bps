@@ -392,6 +392,12 @@ the v1.0.0 GitHub Release as `closed-loop-bps-artifacts-v1.0.0.tar.gz`, built by
 Once it is published, unpack it at the repo root to restore `artifacts/` and re-run the closed-loop steps without
 retraining. Until then, `./run_all.sh` regenerates `artifacts/`.
 
+**GRU training-seed variance** (not in `run_all.sh`): every GRU in the main table is trained once (seed 0), so
+its CIs cover test trials and sessions but not training runs. `scripts/13_gru_seeds.py` retrains GRU-16 … GRU-256
+with seeds 0–4 and scores each run offline and closed loop with the main table's protocol (results/gru_seeds.json,
+.md). It needs `data/` and `artifacts/` from steps 01–03; estimated 1–1.5 h on an M-series CPU (about 23 min of
+training, from `offline.json` train times, plus closed-loop sessions). Not yet run.
+
 ```bash
 .venv/bin/python -m pytest -q tests
 ```
@@ -400,7 +406,7 @@ retraining. Until then, `./run_all.sh` regenerates `artifacts/`.
 make -C rt && rt/build/bench rt/models/kf.bin rt/models/kf_ref.bin --steps 100000 --paced-seconds 60 --rt
 ```
 
-The 31 tests run on synthetic data or committed results, so CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml), pinned to the
+The 34 tests run on synthetic data or committed results, so CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml), pinned to the
 lockfile) needs no download. They cover:
 - metrics: the bitrate formula; rank correlations (vs scipy, exact permutation p-values);
 - decoders: KF steady state vs time-varying, KF-lag, streaming vs batch, causality, numpy GRU vs torch;
@@ -422,5 +428,6 @@ lockfile) needs no download. They cover:
 | `cbps/refit.py` | ReFIT relabelling (masked / oracle), ReFIT-KF and ReFIT-GRU |
 | `cbps/experiment.py` | Parallel sessions, gain tuning, paired bootstrap summaries |
 | `cbps/export.py`, `rt/` | Binary weight format, C++ decoders, latency benchmark |
+| `cbps/seeds.py`, `scripts/13_gru_seeds.py` | GRU training-seed variance (retrain with N seeds, aggregate) |
 | `cbps/rankcorr.py` | Spearman / Kendall rank correlation with exact or Monte Carlo permutation p-values and bootstrap CIs |
 | `scripts/01…12` | Pipeline steps, each writing `results/*.json` (`12` reads committed results only). Figures: `06` (headline, R² vs BPS, probe, drift), `08` (`trajectories.png`, `dwell_feasibility.png`) |
