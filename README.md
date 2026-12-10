@@ -391,6 +391,8 @@ the loose ones. `artifacts/` (the trained decoders and encoders) is not in the r
 the v1.0.0 GitHub Release as `closed-loop-bps-artifacts-v1.0.0.tar.gz`, built by `scripts/make_release_asset.sh v1.0.0`.
 Once it is published, unpack it at the repo root to restore `artifacts/` and re-run the closed-loop steps without
 retraining. Until then, `./run_all.sh` regenerates `artifacts/`.
+The release (and a Zenodo DOI) is prepared but not created: see [`RELEASING.md`](RELEASING.md); citation metadata
+is in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json).
 
 **GRU training-seed variance** (not in `run_all.sh`): every GRU in the main table is trained once (seed 0), so
 its CIs cover test trials and sessions but not training runs. `scripts/13_gru_seeds.py` retrains GRU-16 … GRU-256

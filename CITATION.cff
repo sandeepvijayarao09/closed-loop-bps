@@ -1,11 +1,23 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Closed-loop BCI cursor decoders: offline R² vs simulated Webgrid BPS"
+abstract: >-
+  A reproducible harness that trains intracortical velocity decoders on macaque motor-cortex data
+  (NLB MC_Maze, with MC_RTT as a replication), runs them closed loop in a simulated Webgrid task with a
+  simulated user, scores achieved bitrate (bits per second), and runs each decoder in a dependency-free
+  C++ loop on 20 ms bins.
+type: software
 authors:
   - family-names: "Vijayarao"
     given-names: "Sai Sandeep Kumar"
 repository-code: "https://github.com/sandeepvijayarao09/closed-loop-bps"
 url: "https://github.com/sandeepvijayarao09/closed-loop-bps"
-version: "1.0.0"
-date-released: "2026-11-09"
+keywords:
+  - brain-computer interface
+  - intracortical decoding
+  - Kalman filter
+  - closed-loop simulation
+  - bitrate
 license: MIT
+version: "1.0.0"
+date-released: "2026-12-10"

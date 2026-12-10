@@ -1,0 +1,32 @@
+{
+  "title": "closed-loop-bps: Closed-loop BCI cursor decoders, offline R² vs simulated Webgrid BPS",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "A reproducible harness that trains intracortical velocity decoders on macaque motor-cortex data (NLB MC_Maze, with MC_RTT as a replication), runs them closed loop in a simulated Webgrid task with a simulated user, scores achieved bitrate (bits per second), and runs each decoder in a dependency-free C++ loop on 20 ms bins. Every number in the README is generated from the committed results/*.json.",
+  "creators": [
+    {
+      "name": "Vijayarao, Sai Sandeep Kumar"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "brain-computer interface",
+    "intracortical decoding",
+    "Kalman filter",
+    "closed-loop simulation",
+    "bitrate"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48324/dandi.000128/0.220113.0400",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48324/dandi.000129/0.241017.1444",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
